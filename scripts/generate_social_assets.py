@@ -45,10 +45,10 @@ def logo_image(size: int = 512, dark: bool = False) -> Image.Image:
     image = Image.new("RGB", (width, width), background)
     draw = ImageDraw.Draw(image)
     face = font(int(width * 0.60))
-    box = draw.textbbox((0, 0), "墨", font=face)
+    box = draw.textbbox((0, 0), "莫", font=face)
     x = (width - (box[2] - box[0])) / 2 - box[0]
     y = (width - (box[3] - box[1])) / 2 - box[1] - width * 0.025
-    draw.text((x, y), "墨", font=face, fill=foreground)
+    draw.text((x, y), "莫", font=face, fill=foreground)
 
     bar_width = width * 0.30
     bar_height = max(scale * 2, width * 0.014)
@@ -77,14 +77,14 @@ def social_card() -> Image.Image:
     draw.text((margin + 54 * s, 138 * s), "MXH NOTES  /  ISSUE 01", font=font(17 * s), fill=TEXT_LIGHT)
 
     # Title.
-    draw.text((margin - 6 * s, 184 * s), "墨下集", font=font(152 * s), fill=TEXT)
+    draw.text((margin - 6 * s, 184 * s), "莫小荒", font=font(152 * s), fill=TEXT)
 
     # Accent rule and tagline.
     draw.rectangle((margin, 370 * s, (margin + 64 * s), 374 * s), fill=ACCENT)
     draw.text((margin, 392 * s), "慢慢写，不着急。", font=font(38 * s), fill=TEXT_LIGHT)
     draw.text(
         (margin, 468 * s),
-        "adrian-mo61.github.io/mxhblog",
+        "g0long.github.io/mxhblog",
         font=font(19 * s),
         fill=TEXT_FAINT,
     )
@@ -98,10 +98,10 @@ def social_card() -> Image.Image:
         width=2 * s,
     )
     face = font(218 * s)
-    box = draw.textbbox((0, 0), "墨", font=face)
+    box = draw.textbbox((0, 0), "莫", font=face)
     draw.text(
         (cx - (box[2] - box[0]) / 2 - box[0], cy - (box[3] - box[1]) / 2 - box[1] - 4 * s),
-        "墨",
+        "莫",
         font=face,
         fill=PAPER,
     )

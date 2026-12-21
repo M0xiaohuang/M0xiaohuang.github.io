@@ -1,11 +1,11 @@
-baseURL = "https://adrian-mo61.github.io/mxhblog/"
-title = "墨下集"
+baseURL = "https://g0long.github.io/mxhblog/"
+title = "莫小荒"
 locale = "zh-CN"
 defaultContentLanguage = "zh"
 hasCJKLanguage = true
 theme = "paper"
 summaryLength = 120
-copyright = "© 2026 墨下集"
+copyright = "© 2026 莫小荒"
 enableRobotsTXT = true
 
 [pagination]
