@@ -1,108 +1,42 @@
 {{ define "main" }}
 {{- $posts := where site.RegularPages "Section" "posts" -}}
-{{- $featured := first 5 (where $posts "Params.featured" true) -}}
-{{- $featuredCount := len $featured -}}
-{{- $postCount := len $posts -}}
-{{- $seriesCount := len site.Taxonomies.series -}}
-<div class="home-wrap">
-  <section class="home-hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow hero-kicker">Vol. 01 <span aria-hidden="true">/</span> 个人写作与收藏</p>
-      <h1 class="hero-title" id="hero-title">写作，是为了<br /><em>把日子过得慢一点。</em></h1>
-      <p class="hero-lede">这里收录技术、阅读与生活里的细小发现。不追赶什么，只是把想清楚的事，一字一句地留下来。</p>
-      <div class="hero-actions">
-        <a class="text-link" href="{{ "posts/" | relURL }}">先读五篇精选 <span class="arrow" aria-hidden="true">→</span></a>
-        <span class="hero-note">不追热点 · 不定期更新</span>
-      </div>
-    </div>
+{{- $featured := sort (where $posts "Params.featured" true) "Date" "desc" -}}
+{{- if lt (len $featured) 5 -}}
+  {{- $rest := where $posts "Params.featured" "!=" true -}}
+  {{- $featured = first 5 (union $featured $rest) -}}
+{{- else -}}
+  {{- $featured = first 5 $featured -}}
+{{- end -}}
+<section class="search-box" role="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="search-input" type="search" placeholder="搜索文章…" autocomplete="off"
+         aria-label="搜索文章" data-index="{{ "index.json" | relURL }}">
+</section>
+<div id="search-results" class="search-results" hidden></div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="hero-art__sun"></div>
-      <div class="hero-sheet hero-sheet--back"></div>
-      <div class="hero-sheet hero-sheet--front">
-        <div class="hero-sheet__top">
-          <span>墨下集 · 创刊号</span>
-          <span>{{ now.Format "2006" }} / 冬</span>
-        </div>
-        <div class="hero-sheet__body">
-          <div class="hero-sheet__circle"><span>墨</span></div>
-          <p class="hero-sheet__vertical">字里行间<br />自有回声</p>
-        </div>
-        <div class="hero-sheet__rule"></div>
-        <div class="hero-sheet__bottom">
-          <span>一页纸</span>
-          <span>一点不着急</span>
-        </div>
-        <span class="hero-sheet__seal">慢<br />写</span>
-      </div>
-      <span class="hero-art__caption">Issue 01 · 写在前面</span>
-    </div>
+<p class="site-stats">共 {{ len $posts }} 篇文章 · {{ len site.Taxonomies.series }} 个系列 · 慢慢写，不着急</p>
+
+<div id="home-content">
+  <section class="home-section" id="about">
+    <h2 class="section-title">关于</h2>
+    {{- with site.GetPage "/about" }}
+      <div class="about-text">{{ .Summary }}</div>
+      <p><a class="more-link" href="{{ .RelPermalink }}">更多 →</a></p>
+    {{- else }}
+      <div class="about-text"><p>{{ site.Params.description }}</p></div>
+    {{- end }}
   </section>
 
-  <section class="home-index" aria-labelledby="index-title">
-    <header class="section-head">
-      <div>
-        <p class="eyebrow">目录 <span aria-hidden="true">/</span> Index</p>
-        <h2 id="index-title">从这里开始</h2>
-      </div>
-      <p class="section-head__note">三个入口，三种读法。文章是挑选，归档是时间，系列是线索。</p>
-    </header>
-
-    <div class="index-grid">
-      <a class="index-card index-card--posts" href="{{ "posts/" | relURL }}" aria-label="进入文章，查看 {{ $featuredCount }} 篇精选">
-        <span class="index-card__watermark" aria-hidden="true">文</span>
-        <div class="index-card__top">
-          <span class="index-card__no">01</span>
-          <span class="index-card__en">Articles</span>
-        </div>
-        <div class="index-card__body">
-          <h3>文章</h3>
-          <p>五篇精选，关于写作、工具，以及如何把生活过得慢一点。</p>
-        </div>
-        <div class="index-card__foot">
-          <span>{{ $featuredCount }} 篇精选</span>
-          <span class="index-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
-      <a class="index-card index-card--archives" href="{{ "archives/" | relURL }}" aria-label="进入归档，查看全部 {{ $postCount }} 篇文章">
-        <span class="index-card__watermark" aria-hidden="true">档</span>
-        <div class="index-card__top">
-          <span class="index-card__no">02</span>
-          <span class="index-card__en">Archive</span>
-        </div>
-        <div class="index-card__body">
-          <h3>归档</h3>
-          <p>所有文章，按时间倒序排列。</p>
-        </div>
-        <div class="index-card__foot">
-          <span>{{ $postCount }} 篇文章</span>
-          <span class="index-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
-      <a class="index-card index-card--series" href="{{ "series/" | relURL }}" aria-label="进入系列，查看全部 {{ $seriesCount }} 个系列">
-        <span class="index-card__watermark" aria-hidden="true">系</span>
-        <div class="index-card__top">
-          <span class="index-card__no">03</span>
-          <span class="index-card__en">Series</span>
-        </div>
-        <div class="index-card__body">
-          <h3>系列</h3>
-          <p>顺着线索，成组去读。</p>
-        </div>
-        <div class="index-card__foot">
-          <span>{{ $seriesCount }} 个系列</span>
-          <span class="index-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
+  <section class="home-section" id="featured">
+    <h2 class="section-title">精选文章</h2>
+    <div class="post-list">
+      {{- range $i, $p := $featured }}
+        {{ partial "post-item.html" (dict "page" $p "num" (add $i 1) "featured" true) }}
+      {{- end }}
     </div>
-
-    <aside class="home-note" aria-label="卷首语">
-      <span class="home-note__mark" aria-hidden="true">“</span>
-      <p>不追热点，只留一些经得起重读的字。</p>
-      <span class="home-note__by">— 卷首语</span>
-    </aside>
   </section>
 </div>
+
+{{ $js := resources.Get "js/search.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
 {{ end }}

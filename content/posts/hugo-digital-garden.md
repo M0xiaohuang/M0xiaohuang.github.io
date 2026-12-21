@@ -2,10 +2,8 @@
 title: "用 Hugo 搭一座自己的数字花园"
 date: 2026-12-12T09:00:00+08:00
 slug: "hugo-digital-garden"
-summary: "从 Markdown 到静态页面，Hugo 把发布这件事变得足够安静。这篇记录我如何整理目录、配置主题，以及为什么选择一座可长期打理的“花园”。"
+description: "从 Markdown 到静态页面，Hugo 把发布这件事变得足够安静。这篇记录我如何整理目录、配置主题，以及为什么选择一座可长期打理的“花园”。"
 featured: true
-cover: "筑"
-tone: "olive"
 series: ["build-a-blog"]
 seriesOrder: 2
 tags: ["Hugo", "建站"]
@@ -39,7 +37,7 @@ content/
 ---
 title: "用 Hugo 搭一座自己的数字花园"
 date: 2026-12-12T09:00:00+08:00
-summary: "一句话说明这篇文章在讲什么。"
+description: "一句话说明这篇文章在讲什么。"
 series: ["build-a-blog"]
 tags: ["Hugo", "建站"]
 ---

@@ -1,0 +1,15 @@
+{{- /* 站内搜索索引：仅首页 JSON 输出使用 */ -}}
+{{- $list := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- $summary := .Description | default (.Summary | plainify | strings.TrimSpace) | truncate 90 -}}
+  {{- $list = $list | append (dict
+      "title"   .Title
+      "url"     .RelPermalink
+      "date"    (.Date.Format "2006-01-02")
+      "tags"    (.Params.tags | default slice)
+      "series"  (.Params.series | default slice)
+      "summary" $summary
+      "content" (.Plain | truncate 6000)
+  ) -}}
+{{- end -}}
+{{- $list | jsonify -}}

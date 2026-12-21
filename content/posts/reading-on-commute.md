@@ -2,10 +2,8 @@
 title: "在通勤路上读完一本书"
 date: 2026-11-08T09:00:00+08:00
 slug: "reading-on-commute"
-summary: "通勤时间零碎、摇晃，也不安静。但它意外地适合读书：不需要完整的一小时，只需要每天愿意打开书十分钟。"
+description: "通勤时间零碎、摇晃，也不安静。但它意外地适合读书：不需要完整的一小时，只需要每天愿意打开书十分钟。"
 featured: false
-cover: "行"
-tone: "red"
 series: ["slow-reading"]
 seriesOrder: 3
 tags: ["阅读", "习惯"]

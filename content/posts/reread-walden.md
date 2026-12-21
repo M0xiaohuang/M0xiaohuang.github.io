@@ -2,10 +2,8 @@
 title: "重读《瓦尔登湖》：把生活过成一支简短的歌"
 date: 2026-12-02T09:00:00+08:00
 slug: "reread-walden"
-summary: "梭罗在湖边住了两年两个月零两天。他并不是要教人逃离世界，而是提醒我们：生活可以少一点多余，多一点清醒。"
+description: "梭罗在湖边住了两年两个月零两天。他并不是要教人逃离世界，而是提醒我们：生活可以少一点多余，多一点清醒。"
 featured: true
-cover: "湖"
-tone: "olive"
 series: ["slow-reading"]
 seriesOrder: 1
 tags: ["阅读", "梭罗"]

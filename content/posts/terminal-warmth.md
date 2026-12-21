@@ -2,10 +2,8 @@
 title: "给命令行一点温度：我的终端小习惯"
 date: 2026-10-30T09:00:00+08:00
 slug: "terminal-warmth"
-summary: "终端不必冷冰冰。一个顺手的别名、一段会说话的提示符，足以让每天反复做的小事，少一点摩擦。"
+description: "终端不必冷冰冰。一个顺手的别名、一段会说话的提示符，足以让每天反复做的小事，少一点摩擦。"
 featured: false
-cover: "令"
-tone: "ink"
 series: ["code-and-craft"]
 seriesOrder: 2
 tags: ["工具", "终端"]

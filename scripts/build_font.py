@@ -1,28 +1,24 @@
-"""Build the small, self-hosted Noto Serif SC webfont used by the site.
+"""Build the small, self-hosted LXGW WenKai Light webfont used by the site.
 
 Usage:
-    python scripts/build_font.py [path/to/NotoSerifSC-VF.ttf]
+    python scripts/build_font.py [path/to/LXGWWenKai-Light.ttf]
 
-The glyph set intentionally contains:
-  * every character currently used in the site source, so nothing falls back
-    to a system font today;
-  * GB2312 level-1 characters, which covers most everyday Chinese writing;
-  * ASCII, common punctuation and typographic symbols.
-
-If a future post uses a rarer character, the browser falls back to the next
-available Chinese serif font. Re-run this script to refresh the subset.
+The glyph set contains every character currently used in the site source,
+GB2312 level-1 characters (most everyday Chinese writing), ASCII, and common
+punctuation. Re-run this script after adding posts with rare characters.
 """
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 from fontTools import subset
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "static" / "fonts" / "noto-serif-sc-vf.woff2"
-DEFAULT_FONT = Path(r"C:\Windows\Fonts\NotoSerifSC-VF.ttf")
+OUTPUT = ROOT / "static" / "fonts" / "lxgw-wenkai-light.woff2"
+DEFAULT_FONT = ROOT / ".tools" / "LXGWWenKai-Light.ttf"
 
 
 def current_site_characters() -> set[str]:
@@ -30,6 +26,7 @@ def current_site_characters() -> set[str]:
     patterns = (
         "content/**/*.md",
         "layouts/**/*.html",
+        "layouts/**/*.txt",
         "assets/**/*.css",
         "assets/**/*.js",
         "hugo.toml",
@@ -53,9 +50,13 @@ def gb2312_level_one() -> set[str]:
 
 
 def main() -> None:
-    source = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_FONT
+    source = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(os.environ.get("LXGW_FONT", DEFAULT_FONT))
     if not source.exists():
-        raise SystemExit(f"Font file not found: {source}\nPass the path to NotoSerifSC-VF.ttf.")
+        raise SystemExit(
+            f"Font file not found: {source}\n"
+            "Download LXGWWenKai-Light.ttf from https://github.com/lxgw/LxgwWenKai "
+            "and pass its path as the first argument."
+        )
 
     chars = set(" ".join(sys.argv[2:])) if len(sys.argv) > 2 else set()
     chars |= current_site_characters()

@@ -1,65 +1,56 @@
 {{- $title := site.Title -}}
-{{- if .IsHome -}}
-  {{- $title = print site.Title " · 慢一点，写下去" -}}
-{{- else -}}
-  {{- $title = print .Title " · " site.Title -}}
-{{- end -}}
-{{- $description := site.Params.description -}}
-{{- if not .IsHome -}}
-  {{- $description = .Description | default .Summary | plainify | truncate 160 -}}
-  {{- if not $description -}}
-    {{- $description = site.Params.description -}}
-  {{- end -}}
-{{- end -}}
-{{- $ogImage := site.Params.ogImage | default "images/og.png" | absURL -}}
-{{- $css := resources.Get "custom.css" | minify | fingerprint -}}
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+{{- if not .IsHome -}}{{- $title = printf "%s · %s" .Title site.Title -}}{{- end -}}
+{{- $description := or .Description site.Params.description -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="{{ hugo.Generator }}">
+<meta name="description" content="{{ $description }}">
 <title>{{ $title }}</title>
-<meta name="description" content="{{ $description }}" />
-<meta name="author" content="{{ or .Params.author site.Params.author site.Title }}" />
-<meta name="generator" content="Hugo {{ hugo.Version }}" />
-<meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#141310" media="(prefers-color-scheme: dark)" />
-<link rel="canonical" href="{{ .Permalink }}" />
 
-<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
-<meta property="og:site_name" content="{{ site.Title }}" />
-<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}" />
-<meta property="og:description" content="{{ $description }}" />
-<meta property="og:url" content="{{ .Permalink }}" />
-<meta property="og:image" content="{{ $ogImage }}" />
-<meta property="og:locale" content="zh_CN" />
-{{- if .IsPage }}
-<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "images/og.png" | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211f1b" media="(prefers-color-scheme: dark)">
+
+{{- $font := "fonts/lxgw-wenkai-light.woff2" | relURL }}
+<link rel="preload" href="{{ $font }}" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "LXGW WenKai Light";
+    src: url("{{ $font }}") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+
+{{- $css := resources.Get "main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- $syntax := resources.Get "css/syntax.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $syntax.RelPermalink }}">
+
+<link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{- end }}
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}" />
-<meta name="twitter:description" content="{{ $description }}" />
-<meta name="twitter:image" content="{{ $ogImage }}" />
 
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" />
-
-<link rel="preload" href="{{ "fonts/noto-serif-sc-vf.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
-<link rel="preload" as="style" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous" />
-<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous" />
-
-{{- range .AlternativeOutputFormats }}
-<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}" />
+{{- /* Vercount 浏览统计（不蒜子兼容）：仅生产环境加载，本地保留占位符 */ -}}
+{{- if hugo.IsProduction }}
+<script defer src="https://events.vercount.one/js"></script>
 {{- end }}
 
-<script>
-  (function () {
-    var theme = 'light';
-    try {
-      var saved = localStorage.getItem('mxh-theme');
-      if (saved === 'dark' || saved === 'light') {
-        theme = saved;
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        theme = 'dark';
-      }
-    } catch (error) {}
-    document.documentElement.setAttribute('data-theme', theme);
-  })();
-</script>
+{{- /* KaTeX 数学公式：仅在声明 math: true 的页面加载 */ -}}
+{{- if .Params.math }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+{{- end }}

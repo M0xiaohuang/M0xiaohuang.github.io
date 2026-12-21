@@ -2,10 +2,8 @@
 title: "代码也需要留白"
 date: 2026-11-22T09:00:00+08:00
 slug: "code-needs-space"
-summary: "能运行的代码有很多种写法，但只有少数能让下一个人愿意读下去。留白、命名和短函数，是我对代码最基本的体贴。"
+description: "能运行的代码有很多种写法，但只有少数能让下一个人愿意读下去。留白、命名和短函数，是我对代码最基本的体贴。"
 featured: true
-cover: "白"
-tone: "ink"
 series: ["code-and-craft"]
 seriesOrder: 1
 tags: ["编程", "思考"]

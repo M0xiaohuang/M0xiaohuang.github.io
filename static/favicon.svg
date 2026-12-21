@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="7" fill="#b63c2a"/>
-  <rect x="7" y="7" width="50" height="50" rx="3" fill="none" stroke="#fff8ec" stroke-opacity=".38" stroke-width="1.5"/>
-  <text x="32" y="46" text-anchor="middle" font-family="Noto Serif SC, Source Han Serif SC, Songti SC, STSong, SimSun, serif" font-size="39" font-weight="700" fill="#fff8ec">墨</text>
-</svg>

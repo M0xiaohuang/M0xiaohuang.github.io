@@ -1,62 +1,62 @@
-# 站点基础信息
 baseURL = "https://adrian-mo61.github.io/mxhblog/"
 title = "墨下集"
 locale = "zh-CN"
 defaultContentLanguage = "zh"
 hasCJKLanguage = true
-enableRobotsTXT = true
-enableEmoji = true
-timeZone = "Asia/Shanghai"
-summaryLength = 72
-copyright = "© 2026 墨下集"
 theme = "paper"
+summaryLength = 120
+copyright = "© 2026 墨下集"
+enableRobotsTXT = true
 
-[params]
-  author = "Adrian"
-  description = "墨下集，Adrian 的个人博客。记录技术、阅读与生活里的细小发现，把日子过得慢一点。"
-  name = "Adrian"
-  bio = "写代码，也写字。"
-  github = "adrian-mo61"
-  color = "linen"
-  monoDarkIcon = true
-  disableHLJS = true
-  disablePostNavigation = true
-  ogImage = "images/og.png"
+[pagination]
+  pagerSize = 15
 
-# 让中文文章正确显示为可排序、可筛选的内容
+# 首页额外输出一份 JSON，用作站内搜索的索引
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+
 [taxonomies]
   tag = "tags"
   series = "series"
 
 [markup]
+  [markup.highlight]
+    style = "github"
+    noClasses = false
+    lineNos = false
   [markup.goldmark.renderer]
     unsafe = true
-  [markup.highlight]
-    noClasses = true
-    style = "monokai"
-    lineNos = false
-    codeFences = true
-    guessSyntax = true
-    tabWidth = 2
-  [markup.tableOfContents]
-    startLevel = 2
-    endLevel = 3
-    ordered = false
+  [markup.goldmark.extensions.passthrough]
+    enabled = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      inline = [["\\(", "\\)"], ["$", "$"]]
+      block = [["$$", "$$"], ["\\[", "\\]"]]
 
-[[menu.main]]
-  identifier = "posts"
+[params]
+  description = "记录、思考与书写。"
+
+[[menus.main]]
+  name = "首页"
+  pageRef = "/"
+  weight = 1
+
+[[menus.main]]
   name = "文章"
   pageRef = "/posts"
-  weight = 10
+  weight = 2
 
-[[menu.main]]
-  identifier = "archives"
+[[menus.main]]
   name = "归档"
   pageRef = "/archives"
-  weight = 20
+  weight = 3
 
-[[menu.main]]
-  identifier = "series"
+[[menus.main]]
   name = "系列"
   pageRef = "/series"
-  weight = 30
+  weight = 4
+
+[[menus.main]]
+  name = "关于"
+  pageRef = "/about"
+  weight = 5

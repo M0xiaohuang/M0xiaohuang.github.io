@@ -2,10 +2,8 @@
 title: "为什么我还在写博客"
 date: 2026-12-18T09:00:00+08:00
 slug: "why-i-still-blog"
-summary: "在信息流越来越快的年代，写博客像是一项缓慢的手艺。它不追赶什么，只是帮我把想清楚的事，一字一句地留下来。"
+description: "在信息流越来越快的年代，写博客像是一项缓慢的手艺。它不追赶什么，只是帮我把想清楚的事，一字一句地留下来。"
 featured: true
-cover: "写"
-tone: "red"
 series: ["build-a-blog"]
 seriesOrder: 1
 tags: ["写作", "博客"]

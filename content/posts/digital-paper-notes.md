@@ -2,10 +2,8 @@
 title: "数字时代的纸质笔记"
 date: 2026-11-14T09:00:00+08:00
 slug: "digital-paper-notes"
-summary: "我同时使用电子笔记和纸笔。前者负责收集与检索，后者负责慢下来、想清楚。每一次落笔，都是一次小小的筛选。"
+description: "我同时使用电子笔记和纸笔。前者负责收集与检索，后者负责慢下来、想清楚。每一次落笔，都是一次小小的筛选。"
 featured: true
-cover: "纸"
-tone: "ochre"
 series: ["slow-reading"]
 seriesOrder: 2
 tags: ["笔记", "方法"]

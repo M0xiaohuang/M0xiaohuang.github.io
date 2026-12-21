@@ -2,10 +2,8 @@
 title: "从本地到 GitHub Pages：一次安静的发布"
 date: 2026-12-05T09:00:00+08:00
 slug: "github-pages-deploy"
-summary: "写完、构建、推送，然后等待一条绿色的勾。把网站交给 GitHub Pages 之后，发布变成了一件不需要额外服务器的事。"
+description: "写完、构建、推送，然后等待一条绿色的勾。把网站交给 GitHub Pages 之后，发布变成了一件不需要额外服务器的事。"
 featured: false
-cover: "发"
-tone: "ochre"
 series: ["build-a-blog"]
 seriesOrder: 3
 tags: ["GitHub", "部署"]
