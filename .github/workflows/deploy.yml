@@ -23,7 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: "0.172.4"
-      HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
       TZ: Asia/Shanghai
     steps:
       - name: Checkout
@@ -45,6 +44,7 @@ jobs:
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production
+          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
         run: hugo --gc --minify
 
       - name: Upload Pages artifact
