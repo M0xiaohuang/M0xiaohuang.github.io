@@ -1,0 +1,62 @@
+# 站点基础信息
+baseURL = "https://adrian-mo61.github.io/mxhblog/"
+title = "墨下集"
+locale = "zh-CN"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+timeZone = "Asia/Shanghai"
+summaryLength = 72
+copyright = "© 2026 墨下集"
+theme = "paper"
+
+[params]
+  author = "Adrian"
+  description = "墨下集，Adrian 的个人博客。记录技术、阅读与生活里的细小发现，把日子过得慢一点。"
+  name = "Adrian"
+  bio = "写代码，也写字。"
+  github = "adrian-mo61"
+  color = "linen"
+  monoDarkIcon = true
+  disableHLJS = true
+  disablePostNavigation = true
+  ogImage = "images/og.png"
+
+# 让中文文章正确显示为可排序、可筛选的内容
+[taxonomies]
+  tag = "tags"
+  series = "series"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    noClasses = true
+    style = "monokai"
+    lineNos = false
+    codeFences = true
+    guessSyntax = true
+    tabWidth = 2
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[[menu.main]]
+  identifier = "posts"
+  name = "文章"
+  pageRef = "/posts"
+  weight = 10
+
+[[menu.main]]
+  identifier = "archives"
+  name = "归档"
+  pageRef = "/archives"
+  weight = 20
+
+[[menu.main]]
+  identifier = "series"
+  name = "系列"
+  pageRef = "/series"
+  weight = 30

@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{- $items := sort .Pages "Params.seriesOrder" "asc" -}}
+{{- $tone := .Params.tone | default "red" -}}
+<section class="series-term tone-{{ $tone }}">
+  <header class="series-term__hero">
+    <div class="series-term__copy">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="{{ "series/" | relURL }}">系列</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ .Title }}</span>
+      </nav>
+      <p class="eyebrow">Collection <span aria-hidden="true">/</span> 系列</p>
+      <h1 class="series-term__title">{{ .Title }}</h1>
+      <p class="series-term__desc">{{ .Description }}</p>
+      <div class="series-term__meta">
+        <span>{{ len .Pages }} 篇文章</span>
+        <span aria-hidden="true">·</span>
+        <span>按推荐顺序阅读</span>
+      </div>
+    </div>
+    <div class="series-term__poster" aria-hidden="true">
+      <span class="series-term__glyph">{{ .Params.symbol | default "集" }}</span>
+      <span class="series-term__poster-label">墨下集 · 系列</span>
+      <span class="series-term__poster-rule"></span>
+    </div>
+  </header>
+
+  <ol class="series-posts">
+    {{- range $i, $p := $items }}
+    <li>
+      <article class="series-post">
+        <span class="series-post__no" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <div class="series-post__body">
+          <h2 class="series-post__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+          <p class="series-post__summary">{{ $p.Summary | plainify }}</p>
+          <div class="post-meta">
+            <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006年1月2日" }}</time>
+            <span>{{ $p.ReadingTime }} 分钟阅读</span>
+            {{- if $p.Params.featured }}<span class="post-meta__featured">精选</span>{{ end }}
+          </div>
+        </div>
+        <a class="series-post__arrow" href="{{ $p.RelPermalink }}" aria-label="阅读《{{ $p.Title }}》"><span aria-hidden="true">→</span></a>
+      </article>
+    </li>
+    {{- end }}
+  </ol>
+
+  <div class="series-term__back">
+    <a class="text-link" href="{{ "series/" | relURL }}"><span class="arrow arrow--left" aria-hidden="true">←</span> 返回全部系列</a>
+  </div>
+</section>
+{{ end }}

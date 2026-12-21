@@ -1,0 +1,108 @@
+{{ define "main" }}
+{{- $toc := .TableOfContents -}}
+{{- $hasToc := in $toc "<li" -}}
+{{- $stageClass := "article-stage" -}}
+{{- if not $hasToc }}{{ $stageClass = "article-stage article-stage--solo" }}{{ end -}}
+<div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar" data-reading-progress></span></div>
+
+<article class="article-page tone-{{ .Params.tone | default "red" }}">
+  <header class="article-header">
+    <div class="article-header__inner">
+      <div class="article-kicker">
+        {{- range first 1 (.GetTerms "series") }}
+        <span class="article-kicker__label">系列</span>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="article-kicker__slash" aria-hidden="true">/</span>
+        {{- end }}
+        <span>{{ .Date.Format "2006" }}</span>
+      </div>
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{- with .Summary }}
+      <p class="article-summary">{{ . | plainify }}</p>
+      {{- end }}
+      <div class="article-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>
+        <span class="article-meta__dot" aria-hidden="true"></span>
+        <span>{{ .ReadingTime }} 分钟阅读</span>
+        <span class="article-meta__dot" aria-hidden="true"></span>
+        <span>{{ .WordCount }} 字</span>
+        {{- if .Params.featured }}
+        <span class="article-meta__featured">精选</span>
+        {{- end }}
+      </div>
+    </div>
+  </header>
+
+  <div class="{{ $stageClass }}">
+    {{- if $hasToc }}
+    <aside class="article-toc" aria-label="文章目录">
+      <p class="article-toc__heading">目录 <span>Contents</span></p>
+      {{ $toc }}
+    </aside>
+    {{- end }}
+
+    <div class="article-main">
+      {{- if $hasToc }}
+      <details class="mobile-toc">
+        <summary>本文目录</summary>
+        {{ $toc }}
+      </details>
+      {{- end }}
+
+      <div class="article-body">{{ .Content }}</div>
+
+      <footer class="article-footer">
+        {{- with .GetTerms "tags" }}
+        <div class="article-tags" aria-label="文章标签">
+          <span class="article-tags__label">标签</span>
+          <div class="article-tags__list">
+            {{- range . }}
+            <a class="chip" href="{{ .RelPermalink }}">#{{ .Title }}</a>
+            {{- end }}
+          </div>
+        </div>
+        {{- end }}
+
+        {{- range .GetTerms "series" }}
+        <aside class="series-cta tone-{{ .Params.tone | default "red" }}">
+          <div class="series-cta__poster" aria-hidden="true">
+            <span class="series-cta__no">Series</span>
+            <span class="series-cta__glyph">{{ .Params.symbol | default "集" }}</span>
+          </div>
+          <div class="series-cta__body">
+            <p class="eyebrow">本文收录于系列</p>
+            <h2 class="series-cta__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            <p class="series-cta__desc">{{ .Description }}</p>
+            <a class="text-link" href="{{ .RelPermalink }}">查看系列全部 {{ len .Pages }} 篇 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+        {{- end }}
+
+        {{- $prev := .PrevInSection -}}
+        {{- $next := .NextInSection -}}
+        {{- if or $prev $next }}
+        <nav class="post-nav" aria-label="相邻文章">
+          {{- with $prev }}
+          <a class="post-nav__item" href="{{ .RelPermalink }}">
+            <span class="post-nav__label"><span aria-hidden="true">←</span> 上一篇</span>
+            <span class="post-nav__title">{{ .Title }}</span>
+          </a>
+          {{- end }}
+          {{- with $next }}
+          <a class="post-nav__item post-nav__item--next" href="{{ .RelPermalink }}">
+            <span class="post-nav__label">下一篇 <span aria-hidden="true">→</span></span>
+            <span class="post-nav__title">{{ .Title }}</span>
+          </a>
+          {{- end }}
+        </nav>
+        {{- end }}
+
+        <div class="article-end">
+          <span class="article-end__mark" aria-hidden="true">墨下</span>
+          <a class="back-to-top" href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
+    </div>
+  </div>
+</article>
+{{ end }}

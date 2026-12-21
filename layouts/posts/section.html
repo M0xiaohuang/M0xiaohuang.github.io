@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $featured := first 5 (sort (where $posts "Params.featured" true) "Date" "desc") -}}
+{{- $extra := sub (len $posts) (len $featured) -}}
+<header class="page-head">
+  <div class="page-head__copy">
+    <p class="eyebrow">Index <span aria-hidden="true">/</span> 文章</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-lede">{{ .Description }}</p>
+  </div>
+  <div class="page-mark" aria-label="精选 {{ len $featured }} 篇">
+    <span>精选</span>
+    <strong>{{ printf "%02d" (len $featured) }}</strong>
+    <span>篇</span>
+  </div>
+</header>
+
+{{- if $featured }}
+{{- $lead := index $featured 0 }}
+{{- $leadSeries := false }}
+{{- with $lead.GetTerms "series" }}{{ $leadSeries = index . 0 }}{{ end }}
+<article class="lead-post tone-{{ $lead.Params.tone | default "red" }}">
+  <a class="post-cover post-cover--lead" href="{{ $lead.RelPermalink }}" aria-hidden="true" tabindex="-1">
+    <span class="post-cover__series">{{ with $leadSeries }}{{ .Title }}{{ else }}文章{{ end }}</span>
+    <span class="post-cover__char">{{ $lead.Params.cover | default "文" }}</span>
+    <span class="post-cover__label">Featured story</span>
+    <span class="post-cover__seal">精选</span>
+    <span class="post-cover__no">01</span>
+    <span class="post-cover__rule"></span>
+  </a>
+  <div class="lead-post__body">
+    <div class="post-meta">
+      <span class="post-meta__featured">精选 <span aria-hidden="true">·</span> 01</span>
+      <time datetime="{{ $lead.Date.Format "2006-01-02" }}">{{ $lead.Date.Format "2006年1月2日" }}</time>
+      <span>{{ $lead.ReadingTime }} 分钟阅读</span>
+    </div>
+    <h2 class="lead-post__title"><a href="{{ $lead.RelPermalink }}">{{ $lead.Title }}</a></h2>
+    <p class="lead-post__summary">{{ $lead.Summary | plainify }}</p>
+    <div class="post-taxonomies">
+      {{- range $lead.GetTerms "series" }}
+      <a class="chip chip--series" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- end }}
+      {{- range $lead.GetTerms "tags" }}
+      <a class="chip" href="{{ .RelPermalink }}">#{{ .Title }}</a>
+      {{- end }}
+    </div>
+    <a class="read-link" href="{{ $lead.RelPermalink }}">阅读全文 <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</article>
+
+{{- if gt (len $featured) 1 }}
+<div class="post-grid">
+  {{- range $i, $p := after 1 $featured }}
+  {{- $series := false }}
+  {{- with $p.GetTerms "series" }}{{ $series = index . 0 }}{{ end }}
+  <article class="post-card tone-{{ $p.Params.tone | default "olive" }}">
+    <a class="post-cover post-cover--card" href="{{ $p.RelPermalink }}" aria-hidden="true" tabindex="-1">
+      <span class="post-cover__series">{{ with $series }}{{ .Title }}{{ else }}文章{{ end }}</span>
+      <span class="post-cover__char">{{ $p.Params.cover | default "文" }}</span>
+      <span class="post-cover__no">{{ printf "%02d" (add $i 2) }}</span>
+      <span class="post-cover__rule"></span>
+    </a>
+    <div class="post-card__body">
+      <div class="post-meta">
+        <span class="post-meta__featured">精选 <span aria-hidden="true">·</span> {{ printf "%02d" (add $i 2) }}</span>
+        <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
+        <span>{{ $p.ReadingTime }} 分钟</span>
+      </div>
+      <h2 class="post-card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+      <p class="post-card__summary">{{ $p.Summary | plainify | truncate 112 }}</p>
+      <div class="post-card__foot">
+        {{- range $p.GetTerms "series" }}
+        <a class="post-card__series" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- end }}
+        <a class="post-card__more" href="{{ $p.RelPermalink }}" aria-label="阅读《{{ $p.Title }}》">阅读 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
+  {{- end }}
+</div>
+{{- end }}
+{{- end }}
+
+{{- if gt $extra 0 }}
+<aside class="posts-more">
+  <p>还有 {{ $extra }} 篇没有放进精选，它们同样值得一读。</p>
+  <a class="text-link" href="{{ "archives/" | relURL }}">去归档里慢慢翻 <span class="arrow" aria-hidden="true">→</span></a>
+</aside>
+{{- end }}
+{{ end }}

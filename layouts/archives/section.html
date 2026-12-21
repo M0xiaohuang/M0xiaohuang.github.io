@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $groups := $posts.GroupByDate "2006" -}}
+<header class="page-head">
+  <div class="page-head__copy">
+    <p class="eyebrow">Archive <span aria-hidden="true">/</span> 归档</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-lede">{{ .Description }}</p>
+  </div>
+  <div class="page-mark" aria-label="共 {{ len $posts }} 篇文章">
+    <span>共</span>
+    <strong>{{ printf "%02d" (len $posts) }}</strong>
+    <span>篇</span>
+  </div>
+</header>
+
+<div class="archive-note">
+  <span>按时间倒序</span>
+  <span class="archive-note__line" aria-hidden="true"></span>
+  <span>Newest first</span>
+</div>
+
+<div class="archive-list">
+  {{- range $groups }}
+  <section class="archive-year" aria-label="{{ .Key }} 年">
+    <header class="archive-year__head">
+      <h2 class="archive-year__num">{{ .Key }}</h2>
+      <span class="archive-year__count">{{ len .Pages }} 篇</span>
+    </header>
+    <div class="archive-year__items">
+      {{- range .Pages }}
+      <article class="archive-item">
+        <time class="archive-item__date" datetime="{{ .Date.Format "2006-01-02" }}">
+          <span class="archive-item__day">{{ .Date.Format "02" }}</span>
+          <span class="archive-item__month">{{ .Date.Format "01" }}月</span>
+        </time>
+        <div class="archive-item__main">
+          <h3 class="archive-item__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <div class="archive-item__meta">
+            {{- range .GetTerms "series" }}
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{- end }}
+            <span>{{ .ReadingTime }} 分钟</span>
+            {{- if .Params.featured }}<span class="archive-item__star">精选</span>{{ end }}
+          </div>
+        </div>
+        <a class="archive-item__arrow" href="{{ .RelPermalink }}" aria-label="阅读《{{ .Title }}》"><span aria-hidden="true">→</span></a>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

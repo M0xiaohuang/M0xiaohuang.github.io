@@ -1,0 +1,16 @@
+{{ define "main" }}
+<header class="page-head">
+  <div class="page-head__copy">
+    <p class="eyebrow">{{ .Section | default "Index" }} <span aria-hidden="true">/</span> 目录</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
+  </div>
+</header>
+<div class="post-rows">
+  {{- range .Pages }}
+    {{ partial "post-row.html" (dict "page" .) }}
+  {{- else }}
+    <p class="empty-note">这里还没有内容。</p>
+  {{- end }}
+</div>
+{{ end }}

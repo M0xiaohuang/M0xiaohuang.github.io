@@ -1,0 +1,15 @@
+# Hugo build output and caches
+/public/
+/resources/
+.hugo_build.lock
+
+# Local tools and previews
+/.tools/
+/.preview/
+/node_modules/
+hugo-paper-main.zip
+
+# System / editor files
+.DS_Store
+Thumbs.db
+*.swp

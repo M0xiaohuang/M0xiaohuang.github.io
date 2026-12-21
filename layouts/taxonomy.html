@@ -1,0 +1,24 @@
+{{ define "main" }}
+<header class="page-head">
+  <div class="page-head__copy">
+    <p class="eyebrow">Tags <span aria-hidden="true">/</span> 标签</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-lede">依据主题归拢文章。可以从任意一个词开始，也可以回到归档按时间慢慢翻。</p>
+  </div>
+  <div class="page-mark" aria-label="共 {{ len .Data.Terms }} 个标签">
+    <span>共</span>
+    <strong>{{ printf "%02d" (len .Data.Terms) }}</strong>
+    <span>签</span>
+  </div>
+</header>
+
+<div class="tag-cloud">
+  {{- range .Data.Terms.Alphabetical }}
+  <a class="tag-cloud__item" href="{{ .Page.RelPermalink }}">
+    <span class="tag-cloud__hash" aria-hidden="true">#</span>
+    <span class="tag-cloud__name">{{ .Page.Title }}</span>
+    <span class="tag-cloud__count">{{ .Count }} 篇</span>
+  </a>
+  {{- end }}
+</div>
+{{ end }}
