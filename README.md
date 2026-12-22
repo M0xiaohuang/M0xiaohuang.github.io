@@ -1,4 +1,4 @@
-# 莫小荒 · mxhblog
+# 莫小荒
 
 一个用 [Hugo](https://gohugo.io/) 构建的中文个人博客。视觉与页面格式参照 [adrian-mo61.github.io](https://adrian-mo61.github.io/)：窄栏单列、霞鹜文楷 Light、暖纸色底、赤陶色点缀，以及「搜索 → 关于 → 精选文章」的首页结构。
 
@@ -86,20 +86,20 @@ tags: ["写作", "博客"]
 
 仓库包含 `.github/workflows/deploy.yml`：推送到 `main` 或手动触发后，安装 Hugo Extended 0.172.4、执行 `hugo --gc --minify`，再通过官方 Pages actions 发布 `public/`。
 
-当前 `hugo.toml` 指向项目站点：
+当前 `hugo.toml` 指向用户站点根域名：
 
 ```toml
-baseURL = "https://m0xiaohuang.github.io/mxhblog/"
+baseURL = "https://m0xiaohuang.github.io/"
 ```
 
 步骤：
 
-1. 在 GitHub 的 `M0xiaohuang` 账号下创建名为 `mxhblog` 的公开仓库；
+1. 在 GitHub 的 `M0xiaohuang` 账号下创建名为 `M0xiaohuang.github.io` 的公开仓库（用户主页仓库）；
 2. 推送本地 `main` 分支；
 3. 在仓库 **Settings → Pages → Build and deployment** 把 Source 设为 **GitHub Actions**；
-4. 等待 `Deploy Hugo site to GitHub Pages` 工作流完成，访问 `https://m0xiaohuang.github.io/mxhblog/`。
+4. 等待 `Deploy Hugo site to GitHub Pages` 工作流完成，访问 `https://m0xiaohuang.github.io/`。
 
-如果改用其他仓库名、自定义域名或用户主页仓库（`<用户名>.github.io`），同步修改 `hugo.toml` 的 `baseURL` 后重新推送即可。
+如果改成其他仓库名或自定义域名，同步修改 `hugo.toml` 的 `baseURL` 后重新推送即可。
 
 ## 许可与致谢
 
