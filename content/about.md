@@ -17,4 +17,4 @@ description: "关于莫小荒，以及坐在屏幕前的这个人。"
 
 白天写代码，晚上翻书。喜欢纸、墨、木桌和安静的房间。
 
-如果你想聊聊技术、书，或者只是打个招呼，欢迎来 [GitHub](https://github.com/g0long) 找我。
+如果你想聊聊技术、书，或者只是打个招呼，欢迎来 [GitHub](https://github.com/M0xiaohuang) 找我。

@@ -89,15 +89,15 @@ tags: ["写作", "博客"]
 当前 `hugo.toml` 指向项目站点：
 
 ```toml
-baseURL = "https://g0long.github.io/mxhblog/"
+baseURL = "https://m0xiaohuang.github.io/mxhblog/"
 ```
 
 步骤：
 
-1. 在 GitHub 的 `g0long` 账号下创建名为 `mxhblog` 的公开仓库；
+1. 在 GitHub 的 `M0xiaohuang` 账号下创建名为 `mxhblog` 的公开仓库；
 2. 推送本地 `main` 分支；
 3. 在仓库 **Settings → Pages → Build and deployment** 把 Source 设为 **GitHub Actions**；
-4. 等待 `Deploy Hugo site to GitHub Pages` 工作流完成，访问 `https://g0long.github.io/mxhblog/`。
+4. 等待 `Deploy Hugo site to GitHub Pages` 工作流完成，访问 `https://m0xiaohuang.github.io/mxhblog/`。
 
 如果改用其他仓库名、自定义域名或用户主页仓库（`<用户名>.github.io`），同步修改 `hugo.toml` 的 `baseURL` 后重新推送即可。
 

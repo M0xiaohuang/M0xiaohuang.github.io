@@ -84,7 +84,7 @@ def social_card() -> Image.Image:
     draw.text((margin, 392 * s), "慢慢写，不着急。", font=font(38 * s), fill=TEXT_LIGHT)
     draw.text(
         (margin, 468 * s),
-        "g0long.github.io/mxhblog",
+        "m0xiaohuang.github.io/mxhblog",
         font=font(19 * s),
         fill=TEXT_FAINT,
     )
