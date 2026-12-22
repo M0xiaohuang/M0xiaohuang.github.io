@@ -1,0 +1,12 @@
+/* Homepage recent-posts heading and empty state, matching the reference blog spacing. */
+.recent-posts h2 {
+  margin-bottom: 0.8em;
+}
+
+.empty-note {
+  margin: 0;
+  padding: 1.1em 0;
+  color: var(--secondary);
+  font-size: 0.95em;
+  line-height: 1.7;
+}

@@ -1,62 +1,94 @@
 baseURL = "https://m0xiaohuang.github.io/"
 title = "莫小荒"
+theme = "PaperMod"
 locale = "zh-CN"
 defaultContentLanguage = "zh"
 hasCJKLanguage = true
-theme = "paper"
 summaryLength = 120
-copyright = "© 2026 莫小荒"
+enableEmoji = true
 enableRobotsTXT = true
 
 [pagination]
-  pagerSize = 15
+  pagerSize = 10
 
-# 首页额外输出一份 JSON，用作站内搜索的索引
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS"]
   section = ["HTML", "RSS"]
 
 [taxonomies]
-  tag = "tags"
   series = "series"
 
 [markup]
   [markup.highlight]
-    style = "github"
+    style = "monokai"
     noClasses = false
     lineNos = false
   [markup.goldmark.renderer]
     unsafe = true
-  [markup.goldmark.extensions.passthrough]
-    enabled = true
-    [markup.goldmark.extensions.passthrough.delimiters]
-      inline = [["\\(", "\\)"], ["$", "$"]]
-      block = [["$$", "$$"], ["\\[", "\\]"]]
 
 [params]
-  description = "记录、思考与书写。"
+  env = "production"
+  description = "莫小荒的个人博客 — 记录、思考与书写。"
+  author = "莫小荒"
+  mainSections = ["posts"]
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  UseHugoToc = true
+  disableSpecial1stPost = false
+  displayFullLangName = true
 
-[[menus.main]]
-  name = "首页"
-  pageRef = "/"
-  weight = 1
+  [params.homeInfoParams]
+    Title = "你好，欢迎来到莫小荒"
+    Content = """
+欢迎！这里记录技术、阅读和生活里的细小发现。
 
-[[menus.main]]
+慢慢写，不着急。
+"""
+
+  [params.assets]
+    disableFingerprinting = false
+    safari_pinned_tab = "favicon-32x32.png"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/M0xiaohuang"
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+[[menu.main]]
+  identifier = "posts"
   name = "文章"
-  pageRef = "/posts"
-  weight = 2
+  url = "/posts/"
+  weight = 10
 
-[[menus.main]]
+[[menu.main]]
+  identifier = "archives"
   name = "归档"
-  pageRef = "/archives"
-  weight = 3
+  url = "/archives/"
+  weight = 20
 
-[[menus.main]]
+[[menu.main]]
+  identifier = "series"
   name = "系列"
-  pageRef = "/series"
-  weight = 4
+  url = "/series/"
+  weight = 30
 
-[[menus.main]]
+[[menu.main]]
+  identifier = "about"
   name = "关于"
-  pageRef = "/about"
-  weight = 5
+  url = "/about/"
+  weight = 40
+
+[[menu.main]]
+  identifier = "rss"
+  name = "RSS"
+  url = "/index.xml"
+  weight = 50

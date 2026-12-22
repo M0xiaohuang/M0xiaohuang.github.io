@@ -128,7 +128,18 @@ def main() -> None:
 
     favicon = logo_image(64)
     favicon.save(ROOT / "static" / "favicon.png", optimize=True)
-    print("Wrote static/favicon.png (64x64)")
+    favicon.save(
+        ROOT / "static" / "favicon.ico",
+        format="ICO",
+        sizes=[(16, 16), (32, 32), (48, 48)],
+    )
+    favicon.resize((16, 16), Image.Resampling.LANCZOS).save(
+        ROOT / "static" / "favicon-16x16.png", optimize=True
+    )
+    favicon.resize((32, 32), Image.Resampling.LANCZOS).save(
+        ROOT / "static" / "favicon-32x32.png", optimize=True
+    )
+    print("Wrote static/favicon.png, favicon.ico, favicon-16x16.png, favicon-32x32.png")
 
     touch = logo_image(180, dark=True)
     touch.save(ROOT / "static" / "apple-touch-icon.png", optimize=True)
