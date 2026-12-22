@@ -4,18 +4,22 @@
   {{- with .Content }}<div class="page-desc">{{ . }}</div>{{ end }}
 </div>
 
-{{- range .Pages.ByWeight }}
-  <section class="series-block">
-    <div class="series-head">
-      <h2 class="series-name"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      <span class="count">{{ len .Pages }} 篇</span>
-    </div>
-    {{- with .Description }}<p class="series-desc">{{ . }}</p>{{ end }}
-    <div class="post-list">
-      {{- range sort .Pages "Params.seriesOrder" "asc" }}
-        {{ partial "post-item.html" (dict "page" .) }}
-      {{- end }}
-    </div>
-  </section>
+{{- if .Pages }}
+  {{- range .Pages.ByWeight }}
+    <section class="series-block">
+      <div class="series-head">
+        <h2 class="series-name"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <span class="count">{{ len .Pages }} 篇</span>
+      </div>
+      {{- with .Description }}<p class="series-desc">{{ . }}</p>{{ end }}
+      <div class="post-list">
+        {{- range sort .Pages "Params.seriesOrder" "asc" }}
+          {{ partial "post-item.html" (dict "page" .) }}
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+{{- else }}
+  <p class="empty-note">还没有系列。给文章设置 series 后，这里会自动出现系列。</p>
 {{- end }}
 {{ end }}

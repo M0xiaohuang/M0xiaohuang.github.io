@@ -1,7 +1,7 @@
 ---
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ .Date }}
-draft: true
+draft: false
 slug: "{{ .File.ContentBaseName }}"
 description: "用一两句话说明这篇文章在讲什么。"
 featured: false

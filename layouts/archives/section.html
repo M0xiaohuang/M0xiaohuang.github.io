@@ -1,11 +1,12 @@
 {{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
 <div class="page-head">
   <h1 class="page-title">{{ .Title }}</h1>
   {{- with .Content }}<div class="page-desc">{{ . }}</div>{{ end }}
-  <p class="series-stats">共 {{ len (where site.RegularPages "Section" "posts") }} 篇，仍在继续书写。</p>
+  <p class="series-stats">{{ if $posts }}共 {{ len $posts }} 篇，仍在继续书写。{{ else }}还没有文章，第一篇文章正在路上。{{ end }}</p>
 </div>
 
-{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- if not $posts }}<p class="empty-note">归档正在等第一篇文字。</p>{{ end }}
 {{- range $posts.GroupByDate "2006" }}
   <section class="year-group">
     <h2 class="year">{{ .Key }} <span class="count">{{ len .Pages }} 篇</span></h2>

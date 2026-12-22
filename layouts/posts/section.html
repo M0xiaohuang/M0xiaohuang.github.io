@@ -12,11 +12,15 @@
   {{- with .Content }}<div class="page-desc">{{ . }}</div>{{ end }}
 </div>
 
+{{- if $featured }}
 <div class="post-list">
   {{- range $i, $p := $featured }}
     {{ partial "post-item.html" (dict "page" $p "num" (add $i 1) "featured" true) }}
   {{- end }}
 </div>
+{{- else }}
+<p class="empty-note">这里还没有文章。从一篇标题、几句话开始吧。</p>
+{{- end }}
 
 {{- $extra := sub (len $posts) (len $featured) }}
 {{- if gt $extra 0 }}

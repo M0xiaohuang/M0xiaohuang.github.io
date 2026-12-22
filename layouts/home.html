@@ -29,11 +29,15 @@
 
   <section class="home-section" id="featured">
     <h2 class="section-title">精选文章</h2>
+    {{- if $featured }}
     <div class="post-list">
       {{- range $i, $p := $featured }}
         {{ partial "post-item.html" (dict "page" $p "num" (add $i 1) "featured" true) }}
       {{- end }}
     </div>
+    {{- else }}
+    <p class="empty-note">还没有文章。写下第一篇之后，它会出现在这里。</p>
+    {{- end }}
   </section>
 </div>
 
