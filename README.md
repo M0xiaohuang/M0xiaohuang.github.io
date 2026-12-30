@@ -2,11 +2,11 @@
 
 一个用 [Hugo](https://gohugo.io/) 构建的中文个人博客，线上地址是 [m0xiaohuang.github.io](https://m0xiaohuang.github.io/)。
 
-界面使用 [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 主题，整体样式和页面结构参考 [AI 学习笔记](https://jason-azure.github.io/ai-blog/)。按照当前需求，只保留「文章 / 归档 / 系列 / 关于」四个栏目，并额外提供 RSS 订阅；没有标签、分类和站内搜索。
+界面使用 [PaperModX](https://github.com/reorx/hugo-PaperModX) 主题，整体样式和页面结构参考 [elderlyaugustus 的博客](https://elderlyaugustus.github.io/)。按照当前需求，只保留「文章 / 归档 / 系列 / 关于」四个栏目，并额外提供 RSS 订阅；没有标签、分类和站内搜索。
 
 ## 当前状态
 
-**示例文章已经全部删除，站点现在是空的。** 发布第一篇文章后，首页、文章页、归档、系列、RSS 和 GitHub Pages 都会自动更新。
+目前站内有一篇文章；之后每次发布或修改文章，文章列表、归档、系列、RSS 和 GitHub Pages 都会自动更新。
 
 > 具体写作与发布步骤请看 [更新博客.md](更新博客.md)。
 
@@ -14,23 +14,25 @@
 
 | 地址 | 内容 |
 | --- | --- |
-| `/` | 首页：欢迎卡片、最近文章列表；每页 10 篇 |
+| `/` | 首页：个人资料卡（头像、昵称、简介、社交图标、「文章」「关于」按钮） |
 | `/posts/` | 文章：所有文章按时间倒序分页 |
 | `/archives/` | 归档：按年份和月份列出全部文章 |
 | `/series/` | 系列：由文章的 `series` 字段自动汇总 |
 | `/about/` | 关于本站与作者 |
-| `/index.xml` | 全站 RSS；右上角 RSS 链接指向这里 |
+| `/index.xml` | 全站 RSS；文章列表页的 RSS 链接与首页资料卡的 RSS 图标指向这里 |
 
-顶部导航为「文章 / 归档 / 系列 / 关于 / RSS」，站点标题「莫小荒」链接回首页。自动明暗模式随系统设置切换，左上方有手动切换按钮。
+顶部导航为「文章 / 归档 / 系列 / 关于」，站点标题「莫小荒」链接回首页。自动明暗模式随系统设置切换，标题右侧有手动切换按钮。
 
 ## 主题与自定义
 
-主题源码以文件形式保存在 `themes/PaperMod`（PaperMod 提交 `3bb0ca2`，MIT 许可），不需要额外克隆子模块。根目录的覆盖文件很少：
+主题源码以文件形式保存在 `themes/PaperModX`（PaperModX 提交 `6f9714c`，MIT 许可），不需要额外克隆子模块。根目录的覆盖与扩展文件很少：
 
-- `layouts/index.html`：首页的欢迎卡片和「最近文章」列表。
-- `layouts/partials/header.html`：去掉搜索相关的快捷键判断，菜单由 `hugo.toml` 驱动。
-- `layouts/_default/single.html`：去掉文章底部的标签区域。
-- `assets/css/extended/custom.css`：为首页「最近文章」标题和空状态补一点间距与颜色。
+- `layouts/partials/extend_head.html`：文章没有封面图时补一张默认的社交分享图。
+- `layouts/_default/rss.xml`：站点的 RSS 模板。
+- `assets/css/extended/highlight.css`：预先编译好的代码高亮配色（Hugo 0.172 已移除内置 Sass，所以这里直接放 CSS）。
+- `assets/css/extended/custom.css`：参考站同款的版心宽度和正文字号（正文 1080px / 18px）。
+
+为了在 Hugo 0.172.4 上构建，主题里还做了几处小修补：用 `resources.GetRemote` 代替已移除的 `getJSON`；用 `hugo.Data` 代替已移除的 `.Site.Data`；去掉 Sass 管线改读 CSS；修正中文标题的侧边目录滚动高亮（原脚本用 `encodeURI` 匹配 `href`，中文标题匹配不到）。
 
 `hugo.toml` 中只启用了 `series` 一个分类法，因此不会生成标签页或分类页。RSS 菜单、文章列表标题旁的 RSS 图标和首页卡片里的 RSS 图标都可以订阅。
 
@@ -100,6 +102,6 @@ baseURL = "https://m0xiaohuang.github.io/"
 
 ## 许可与致谢
 
-- [Hugo](https://gohugo.io/)；[PaperMod](https://github.com/adityatelange/hugo-PaperMod)，MIT 许可（见 `themes/PaperMod/LICENSE`）。
-- 视觉与结构参考 [AI 学习笔记](https://jason-azure.github.io/ai-blog/)。
+- [Hugo](https://gohugo.io/)；[PaperModX](https://github.com/reorx/hugo-PaperModX)，MIT 许可（见 `themes/PaperModX/LICENSE`）。
+- 视觉与结构参考 [elderlyaugustus 的博客](https://elderlyaugustus.github.io/)。
 - [霞鹜文楷](https://github.com/lxgw/LxgwWenKai)，SIL Open Font License 1.1（见 `static/fonts/OFL-LXGWWenKai.txt`）；当前只用于生成图标和分享图。

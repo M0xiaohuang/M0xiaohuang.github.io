@@ -1,12 +1,65 @@
-/* Homepage recent-posts heading and empty state, matching the reference blog spacing. */
-.recent-posts h2 {
-  margin-bottom: 0.8em;
+/* Site-level overrides: match the layout width and article typography of
+   https://elderlyaugustus.github.io/ (PaperModX with wider content and
+   slightly larger body text). Loaded after the theme stylesheet. */
+
+:root {
+  --nav-width: 1440px;
+  --main-width: 1080px;
+  --post-width: 1080px;
 }
 
-.empty-note {
-  margin: 0;
-  padding: 1.1em 0;
-  color: var(--secondary);
-  font-size: 0.95em;
-  line-height: 1.7;
+/* Match the reference reset: headings are sized only inside article content. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.post-content {
+  font-size: 18px;
+  line-height: 32px;
+}
+
+.post-content a {
+  font-weight: 700;
+}
+
+.post-content h1,
+.post-content h2 {
+  font-weight: 700;
+}
+
+.post-content h3 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.post-content h4 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.post-content h5 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.post-content h6 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* PaperModX's side TOC is fixed at the viewport edge (265px wide + 15px
+   offset). With the wider 1080px column it would cover the last ~100px of
+   text, so reserve that space whenever a right-side TOC is present. */
+@media screen and (min-width: 1350px) {
+  .post-single:has(> .toc.side.right) > .post-header,
+  .post-single:has(> .toc.side.right) > .post-content,
+  .post-single:has(> .toc.side.right) > .post-footer {
+    padding-right: max(0px, calc(840px - 50vw));
+  }
 }

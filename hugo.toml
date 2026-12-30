@@ -1,6 +1,6 @@
 baseURL = "https://m0xiaohuang.github.io/"
 title = "莫小荒"
-theme = "PaperMod"
+theme = "PaperModX"
 locale = "zh-CN"
 defaultContentLanguage = "zh"
 hasCJKLanguage = true
@@ -33,23 +33,34 @@ enableRobotsTXT = true
   mainSections = ["posts"]
   defaultTheme = "auto"
   ShowReadingTime = true
-  ShowShareButtons = false
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
   ShowWordCount = true
   ShowRssButtonInSectionTermList = true
+  ShowToc = true
+  TocOpen = true
+  TocSide = "right"
   UseHugoToc = true
   disableSpecial1stPost = false
-  displayFullLangName = true
 
-  [params.homeInfoParams]
-    Title = "你好，欢迎来到莫小荒"
-    Content = """
-欢迎！这里记录技术、阅读和生活里的细小发现。
+  # 首页的个人资料卡（PaperModX profile mode）
+  [params.profileMode]
+    enabled = true
+    title = "莫小荒"
+    subtitle = "记录技术、阅读和生活里的细小发现。慢慢写，不着急。"
+    imageUrl = "/images/logo.jpg"
+    imageTitle = "莫小荒"
+    imageWidth = 120
+    imageHeight = 120
 
-慢慢写，不着急。
-"""
+    [[params.profileMode.buttons]]
+      name = "文章"
+      url = "/posts/"
+
+    [[params.profileMode.buttons]]
+      name = "关于"
+      url = "/about/"
 
   [params.assets]
     disableFingerprinting = false
@@ -86,9 +97,3 @@ enableRobotsTXT = true
   name = "关于"
   url = "/about/"
   weight = 40
-
-[[menu.main]]
-  identifier = "rss"
-  name = "RSS"
-  url = "/index.xml"
-  weight = 50
