@@ -39,7 +39,7 @@ hideMeta: true
 ## 联系我
 
 - GitHub：[M0xiaohuang](https://github.com/M0xiaohuang)
-- 邮箱：暂未公开
-- 其他联系方式：暂未公开
+- 邮箱：mo-xiaohuang@qq.com
+- 微信公众号：莫小荒AI
 
 如果你想聊聊技术、书，或者只是打个招呼，欢迎来 GitHub 找我。
