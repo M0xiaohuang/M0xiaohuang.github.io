@@ -1,0 +1,84 @@
+{{- define "main" }}
+{{- $isRoot := not .Params.topic }}
+
+{{- if $isRoot }}
+<header class="page-header topic-index-header">
+  {{ partial "breadcrumbs.html" . }}
+  <p class="section-kicker">Knowledge Map</p>
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}<div class="post-description">{{ .Description | markdownify }}</div>{{ end }}
+</header>
+{{- with .Content }}
+<div class="post-content topic-index-intro">{{ partial "anchored_headings.html" . }}</div>
+{{- end }}
+<div class="topic-grid">
+  {{- range sort .Sections "Params.order" "asc" }}
+    {{ partial "topic_card.html" . }}
+  {{- end }}
+</div>
+{{- else }}
+
+{{- $cat := .Params.topic }}
+{{- $articles := where site.RegularPages "Params.categories" "intersect" (slice $cat) }}
+{{- $articles = sort $articles "Weight" "asc" }}
+{{- $topics := slice }}
+{{- with site.GetPage "/topics" }}{{ $topics = sort .Sections "Params.order" "asc" }}{{ end }}
+
+<header class="page-header topic-header">
+  {{ partial "breadcrumbs.html" . }}
+  <p class="section-kicker">Topic {{ with .Params.order }}{{ printf "%02d" . }}{{ end }} / {{ len $topics }}</p>
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}<div class="post-description">{{ .Description | markdownify }}</div>{{ end }}
+  <div class="topic-header-meta">
+    <span>{{ len $articles }} 篇文章</span>
+    {{- with .Params.highlights }}
+    <span class="topic-highlights">{{ range $i, $h := . }}{{ if $i }} · {{ end }}{{ $h }}{{ end }}</span>
+    {{- end }}
+  </div>
+</header>
+
+{{- with .Content }}
+<div class="post-content topic-overview">{{ partial "anchored_headings.html" . }}</div>
+{{- end }}
+
+<section class="topic-articles" aria-labelledby="topic-articles-title">
+  <div class="section-heading">
+    <div>
+      <p class="section-kicker">Reading Order</p>
+      <h2 id="topic-articles-title">专题文章</h2>
+    </div>
+  </div>
+  <div class="topic-article-list">
+    {{- range $i, $p := $articles }}
+    <article class="topic-article-card">
+      <span class="topic-article-index">{{ printf "%02d" (add $i 1) }}</span>
+      <div class="topic-article-main">
+        <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+        <p>{{ with $p.Description }}{{ . | plainify }}{{ else }}{{ $p.Summary | plainify | truncate 150 }}{{ end }}</p>
+        <div class="topic-article-meta">
+          <span>{{ $p.ReadingTime }} 分钟</span>
+          {{- range $p.GetTerms "tags" }}<span class="mini-tag">{{ .LinkTitle }}</span>{{ end }}
+        </div>
+      </div>
+      <a class="topic-article-link" href="{{ $p.RelPermalink }}" aria-label="阅读 {{ $p.Title | plainify }}">阅读 →</a>
+    </article>
+    {{- else }}
+    <p class="empty-note">这个专题的文章正在整理中。</p>
+    {{- end }}
+  </div>
+</section>
+
+{{- if gt (len $topics) 1 }}
+<nav class="topic-related" aria-label="相关专题">
+  <h2>相关专题</h2>
+  <div class="topic-related-links">
+    {{- range $topics }}
+      {{- if ne .RelPermalink $.RelPermalink }}
+      <a href="{{ .RelPermalink }}"><span class="topic-related-num">{{ with .Params.order }}{{ printf "%02d" . }}{{ end }}</span>{{ .Title }}</a>
+      {{- end }}
+    {{- end }}
+  </div>
+</nav>
+{{- end }}
+{{- end }}
+{{- end }}

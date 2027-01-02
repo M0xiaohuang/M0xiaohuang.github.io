@@ -1,0 +1,22 @@
+{{- $topic := . -}}
+{{- $cat := .Params.topic -}}
+{{- $articles := slice -}}
+{{- with $cat -}}
+  {{- $articles = where site.RegularPages "Params.categories" "intersect" (slice .) -}}
+{{- end -}}
+<a class="topic-card" href="{{ .RelPermalink }}">
+  <span class="topic-card-number">{{ with .Params.order }}{{ printf "%02d" . }}{{ else }}·{{ end }}</span>
+  <span class="topic-card-body">
+    <span class="topic-card-title">{{ .Title }}</span>
+    <span class="topic-card-desc">{{ .Description | default .Summary | plainify | truncate 110 }}</span>
+    {{- with .Params.highlights }}
+    <span class="topic-card-tags">
+      {{- range first 3 . }}<span>{{ . }}</span>{{ end -}}
+    </span>
+    {{- end }}
+  </span>
+  <span class="topic-card-foot">
+    <span>{{ len $articles }} 篇文章</span>
+    <span class="topic-card-arrow" aria-hidden="true">→</span>
+  </span>
+</a>

@@ -1,4 +1,4 @@
 ---
-title: "莫小荒"
-description: "记录、思考与书写。"
+title: "莫小荒的 AI Lab"
+description: "一个专注 LLM 基础、架构、训练、后训练、推理部署与工程实践的技术知识库。"
 ---

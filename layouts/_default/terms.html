@@ -1,0 +1,40 @@
+{{- define "main" }}
+{{ partial "breadcrumbs.html" . }}
+<header class="page-header list-header">
+  <p class="section-kicker">{{ if eq .Data.Plural "categories" }}Topics{{ else if eq .Data.Plural "tags" }}Tags{{ else if eq .Data.Plural "series" }}Series{{ else }}{{ .Data.Plural | humanize }}{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}<div class="post-description">{{ .Description | markdownify }}</div>{{ end }}
+</header>
+<ul class="terms-tags">
+  {{- if eq .Data.Plural "categories" }}
+  {{- $root := . }}
+  {{- $topics := slice }}
+  {{- with site.GetPage "/topics" }}{{ $topics = sort .Sections "Params.order" "asc" }}{{ end }}
+  {{- range $topics }}
+    {{- $topicName := .Params.topic | default .Title }}
+    {{- range $root.Data.Terms.Alphabetical }}
+      {{- if eq (lower .Name) (lower $topicName) }}
+        {{- $name := .Name }}
+        {{- $count := .Count }}
+        {{- with site.GetPage (printf "/%s/%s" $root.Type $name) }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .LinkTitle }} <sup><strong>{{ $count }}</strong></sup></a>
+        </li>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- else }}
+  {{- $type := .Type }}
+  {{- range $key, $value := .Data.Terms.Alphabetical }}
+  {{- $name := .Name }}
+  {{- $count := .Count }}
+  {{- with site.GetPage (printf "/%s/%s" $type $name) }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .LinkTitle }} <sup><strong>{{ $count }}</strong></sup></a>
+  </li>
+  {{- end }}
+  {{- end }}
+  {{- end }}
+</ul>
+{{- end }}

@@ -1,0 +1,23 @@
+{{- if (.Param "ShowBreadCrumbs") -}}
+<nav class="breadcrumbs" aria-label="面包屑导航">
+  <a href="{{ "/" | relURL }}">首页</a>
+  {{- if not .IsHome }}
+    {{- range .Ancestors.Reverse }}
+      {{- if not .IsHome }}
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- end }}
+    {{- end }}
+    {{- if .IsPage }}
+      {{- with .GetTerms "categories" }}
+        {{- range first 1 . }}
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <span class="breadcrumb-current" aria-current="page">{{ .LinkTitle }}</span>
+  {{- end }}
+</nav>
+{{- end -}}

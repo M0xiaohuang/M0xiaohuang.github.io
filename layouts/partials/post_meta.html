@@ -1,0 +1,25 @@
+{{- if not .Date.IsZero -}}
+<span class="meta-item">
+  {{- .Date | time.Format (default "2006-01-02" site.Params.DateFormat) -}}
+</span>
+{{- end }}
+{{- range first 1 (.GetTerms "categories") -}}
+<span class="meta-item">
+  <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+</span>
+{{- end }}
+{{- range first 1 (.GetTerms "series") -}}
+<span class="meta-item">
+  系列：<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+</span>
+{{- end }}
+{{- if (.Param "ShowReadingTime") -}}
+<span class="meta-item">
+  {{- i18n "read_time" .ReadingTime | default (printf "%d 分钟" .ReadingTime) -}}
+</span>
+{{- end }}
+{{- if (.Param "ShowWordCount") -}}
+<span class="meta-item">
+  {{- i18n "words" .WordCount | default (printf "%d 字" .WordCount) -}}
+</span>
+{{- end }}

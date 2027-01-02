@@ -1,0 +1,41 @@
+{{- $pages := slice -}}
+{{- with .Params.categories -}}
+  {{- $cat := index . 0 -}}
+  {{- $pages = where site.RegularPages "Params.categories" "intersect" (slice $cat) -}}
+{{- else -}}
+  {{- $pages = where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts")) -}}
+{{- end -}}
+{{- $pages = sort $pages "Weight" "asc" -}}
+{{- $current := . -}}
+{{- $idx := -1 -}}
+{{- range $i, $p := $pages -}}
+  {{- if eq $p.Permalink $current.Permalink -}}{{- $idx = $i -}}{{- end -}}
+{{- end -}}
+{{- $prev := false -}}
+{{- $next := false -}}
+{{- if gt $idx 0 -}}{{- $prev = index $pages (sub $idx 1) -}}{{- end -}}
+{{- if and (ge $idx 0) (lt (add $idx 1) (len $pages)) -}}{{- $next = index $pages (add $idx 1) -}}{{- end -}}
+{{- if or $prev $next -}}
+<nav class="paginav" aria-label="同专题文章导航">
+  {{- with $prev }}
+  <a class="prev" href="{{ .RelPermalink }}">
+    <span class="title">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      &nbsp;上一篇
+    </span>
+    <br>
+    <span>{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $next }}
+  <a class="next" href="{{ .RelPermalink }}">
+    <span class="title">
+      下一篇&nbsp;
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </span>
+    <br>
+    <span>{{ .Title }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end -}}

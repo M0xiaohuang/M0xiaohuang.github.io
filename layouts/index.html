@@ -1,0 +1,116 @@
+{{- define "main" }}
+{{- $profile := site.Params.profileMode }}
+{{- $topicRoot := site.GetPage "/topics" }}
+{{- $topics := slice }}
+{{- with $topicRoot }}{{- $topics = sort .Sections "Params.order" "asc" }}{{- end }}
+{{- $posts := where (where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts"))) "Params.hidden" "!=" true }}
+{{- $latest := first 6 $posts.ByDate.Reverse }}
+
+<section class="home-hero">
+  <div class="home-hero-main">
+    {{- with $profile }}
+    {{- with .imageUrl }}
+    <img class="home-avatar" src="{{ . | relURL }}" alt="{{ $profile.imageTitle | default site.Title }}" width="96" height="96" loading="eager">
+    {{- end }}
+    <div class="home-hero-text">
+      <p class="home-eyebrow">LLM · Deep Learning · Engineering</p>
+      <h1>{{ .title | default site.Title }}</h1>
+      <p class="home-subtitle">{{ .subtitle | default site.Params.description }}</p>
+      <p class="home-positioning">这里是一个围绕大语言模型整理的技术知识库：从基础概念、Tokenizer 与 Transformer，到训练、后训练、推理部署和底层工程。少一点玄学，多一点公式、维度、代码和可复查的引用。</p>
+      <div class="home-actions">
+        <a class="home-btn primary" href="{{ "/topics/" | relURL }}">进入知识体系</a>
+        <a class="home-btn" href="{{ "/posts/" | relURL }}">浏览全部文章</a>
+        <a class="home-btn" href="{{ "/about/" | relURL }}">关于我</a>
+      </div>
+      <div class="home-social">
+        {{- partial "social_icons.html" (dict "icons" site.Params.socialIcons "svg" hugo.Data.svg "MaskedEmail" site.Params.MaskedEmail) -}}
+      </div>
+    </div>
+    {{- else }}
+    <div class="home-hero-text">
+      <h1>{{ site.Title }}</h1>
+      <p class="home-subtitle">{{ site.Params.description }}</p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+{{- if gt (len $topics) 0 }}
+<section class="home-section" aria-labelledby="home-topics-title">
+  <div class="section-heading">
+    <div>
+      <p class="section-kicker">Knowledge Map</p>
+      <h2 id="home-topics-title">LLM 技术知识体系</h2>
+      <p class="section-desc">建议从 Fundamentals 出发，沿着 Tokenization → Transformer → Training → Post-training → Inference → Advanced → Engineering 阅读。</p>
+    </div>
+    <a class="section-more" href="{{ "/topics/" | relURL }}">查看完整地图 →</a>
+  </div>
+  <div class="topic-grid">
+    {{- range $topics }}
+      {{ partial "topic_card.html" . }}
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<section class="home-section home-split" aria-labelledby="home-latest-title">
+  <div class="home-latest">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">Latest Posts</p>
+        <h2 id="home-latest-title">最新文章</h2>
+      </div>
+      <a class="section-more" href="{{ "/posts/" | relURL }}">全部文章 →</a>
+    </div>
+    <div class="home-post-list">
+      {{- range $latest }}
+      <article class="home-post-item">
+        <a class="home-post-link" href="{{ .RelPermalink }}">
+          <span class="home-post-meta">
+            <span>{{ .Date | time.Format "2006-01-02" }}</span>
+            {{- range first 1 (.GetTerms "categories") }}<span>· {{ .LinkTitle }}</span>{{ end }}
+          </span>
+          <h3>{{ .Title }}</h3>
+          <p>{{ with .Description }}{{ . | plainify }}{{ else }}{{ .Summary | plainify | truncate 100 }}{{ end }}</p>
+        </a>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+
+  <aside class="home-sidebar" aria-label="专题与系列入口">
+    <div class="sidebar-block">
+      <p class="section-kicker">Topics</p>
+      <h2>专题入口</h2>
+      <ul class="sidebar-link-list">
+        {{- range $topics }}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            <span>{{ .Title }}</span>
+            <span class="sidebar-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- $series := site.Taxonomies.series }}
+    {{- if gt (len $series) 0 }}
+    <div class="sidebar-block">
+      <p class="section-kicker">Series</p>
+      <h2>文章系列</h2>
+      <ul class="sidebar-link-list compact">
+        {{- range $series }}
+        <li>
+          <a href="{{ .Page.RelPermalink }}">
+            <span>{{ .Page.LinkTitle }}</span>
+            <span class="sidebar-count">{{ len .Pages }}</span>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+      <a class="sidebar-more" href="{{ "/series/" | relURL }}">全部系列 →</a>
+    </div>
+    {{- end }}
+  </aside>
+</section>
+{{- end }}

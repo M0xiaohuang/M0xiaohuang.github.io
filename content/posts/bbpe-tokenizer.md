@@ -1,7 +1,15 @@
 ---
 title: "BBPE 分词器详解：从字节、BPE 合并到 GPT-4 正则"
 date: 2026-12-23T22:49:27+08:00
+lastmod: 2027-01-02T10:00:00+08:00
+description: "从字节级 BPE 的基本思想出发，结合 mxhbbpe 的 Python 实现，讲清训练、编码、正则预切分、特殊 token、模型保存，以及如何与 tiktoken 对齐。"
 summary: "从字节级 BPE 的基本思想出发，结合 mxhbbpe 的 Python 实现，讲清训练、编码、正则预切分、特殊 token、模型保存，以及如何与 tiktoken 对齐。"
+categories: ["Tokenization & Embedding"]
+tags: ["Tokenizer", "BBPE", "BPE", "tiktoken"]
+series: ["Tokenizer 与表示"]
+weight: 30
+ShowToc: true
+math: true
 ---
 
 > 模型读到的从来不是文字，而是一串整数。Tokenizer 决定了这些整数从哪里来、一段文字会被切成多长，以及哪些字符永远没有机会被表示。本文从 Byte-level BPE（BBPE）的基本思想出发，结合 [`mxhbbpe`](https://github.com/M0xiaohuang/moxley/tree/main/base/mxhbbpe/mxhbbpe) 的 Python 实现，讲清训练、编码、正则预切分、特殊 token、模型保存，以及如何与 `tiktoken` 对齐。
@@ -569,6 +577,8 @@ BBPE 的核心并不复杂：以 256 个字节为底座，用“统计最高频�
 - 与外部预训练词表（如 `tiktoken`）互操作时，排名与字节置换是否还原正确。
 
 理解这些细节以后，Tokenizer 就不再是调包时看不到的黑盒，而是一套可以自己验证、自己扩展的字节级数据结构。若想进一步深入，可以阅读 GPT-2 论文中关于 byte-level BPE 的段落，或对照 `minbpe`、`tiktoken` 与 SentencePiece 的源码，观察它们如何在正则切分、并行预分词和大词表训练上做工程优化。
+
+如果想先补齐子词分词的整体背景，可以回看 [Tokenizer 基础：字符、词与子词分词](/posts/tokenization-embedding-basics/) 与 [BPE、WordPiece 与 Unigram：三类子词分词算法](/posts/tokenization-embedding-bpe-wordpiece-unigram/)；读完分词之后如何变成向量，则可以继续阅读 [Token Embedding、Embedding 矩阵与 Weight Tying](/posts/tokenization-embedding-token-embeddings/)，或回到 [Tokenization & Embedding 专题](/topics/tokenization-embedding/) 按顺序浏览。
 
 ## 参考资料
 

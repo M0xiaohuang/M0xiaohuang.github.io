@@ -1,0 +1,16 @@
+{{- $page := . -}}
+<article class="post-entry">
+  <header class="entry-header">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  </header>
+  {{- if ne (.Param "hideSummary") true }}
+  <section class="entry-content">
+    {{- if .Description }}<p>{{ .Description | plainify | htmlUnescape }}</p>
+    {{- else }}<p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}…{{ end }}</p>{{- end }}
+  </section>
+  {{- end }}
+  {{- if not (.Param "hideMeta") }}
+  <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
+  {{- end }}
+  <a class="entry-link" aria-label="阅读 {{ .Title | plainify }}" href="{{ .RelPermalink }}"></a>
+</article>
